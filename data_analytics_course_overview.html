@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analytics Syllabus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@1.107.0/iconfont/tabler-icons.min.css">
+    <style>
+        :root { --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%); --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); --dark-bg: #0f0f23; --card-bg: rgba(255,255,255,0.95); --text-primary: #1a1a2e; --text-secondary: #666666; --text-light: #ffffff; --shadow: 0 20px 40px rgba(0,0,0,0.1); --shadow-hover: 0 30px 60px rgba(0,0,0,0.15); --border-radius: 16px; --transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: var(--dark-bg); color: var(--text-primary); min-height: 100vh; line-height: 1.6; }
+        .hero { background: var(--primary-gradient); color: var(--text-light); padding: 60px 20px 40px; text-align: center; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="50" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="30" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>'); opacity: 0.12; }
+        .hero-content { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+        .hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.05rem; font-weight: 300; opacity: 0.9; margin-bottom: 1.75rem; }
+        .course-icon { width: 100px; height: 100px; margin: 0 auto 1.5rem; background: rgba(255,255,255,0.18); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: var(--text-light); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); }
+        .wrap { max-width: 940px; margin: -30px auto 40px; padding: 0 20px; }
+        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); text-decoration: none; margin-bottom: 1rem; transition: var(--transition); }
+        .back-link:hover { color: var(--text-primary); transform: translateX(-3px); }
+        .nav-tabs { display: flex; gap: 0; background: var(--card-bg); border-radius: var(--border-radius); padding: 0.5rem; border: 1px solid rgba(255,255,255,0.2); margin-bottom: 1.75rem; box-shadow: var(--shadow); }
+        .tab { flex: 1; padding: 0.85rem 1rem; cursor: pointer; text-align: center; color: var(--text-secondary); font-weight: 500; border-radius: 12px; transition: var(--transition); }
+        .tab.active { background: var(--primary-gradient); color: var(--text-light); box-shadow: 0 4px 15px rgba(102,126,234,0.2); }
+        .view { display: none; } .view.active { display: block; }
+        .phase-block { margin-bottom: 1.4rem; background: var(--card-bg); border-radius: var(--border-radius); overflow: hidden; border: 1px solid rgba(255,255,255,0.2); box-shadow: var(--shadow); }
+        .phase-header { display: flex; align-items: center; gap: 14px; padding: 1rem 1.3rem; cursor: pointer; background: rgba(102,126,234,0.05); }
+        .phase-title { font-size: 16px; font-weight: 600; flex: 1; }
+        .phase-badge { font-size: 12px; font-weight: 700; padding: 4px 12px; background: #EEEDFE; color: #3C3489; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.4px; }
+        .phase-sub { font-size: 13px; color: var(--text-secondary); }
+        .chevron { font-size: 18px; color: var(--text-secondary); transition: transform var(--transition); }
+        .phase-body { display: none; border-top: 1px solid rgba(102,126,234,0.1); }
+        .phase-body.open { display: block; }
+        .module-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+        .module-item { padding: 1rem 1.3rem; border-bottom: 1px solid rgba(102,126,234,0.1); }
+        .module-item:nth-child(odd) { border-right: 1px solid rgba(102,126,234,0.1); }
+        .module-item:last-child, .module-item:nth-last-child(2):nth-child(odd) { border-bottom: none; }
+        .mod-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+        .mod-tools { font-size: 12px; color: var(--text-secondary); }
+        .mod-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; margin: 2px 3px 0 0; }
+        .t-purple { background: #EEEDFE; color: #3C3489; } .t-teal { background: #E1F5EE; color: #085041; } .t-amber { background: #FAEEDA; color: #633806; } .t-coral { background: #FAECE7; color: #712B13; } .t-blue { background: #E6F1FB; color: #0C447C; }
+        .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.4rem; }
+        .career-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+        .scope-card, .career-card, .quiz { background: var(--card-bg); border-radius: var(--border-radius); border: 1px solid rgba(255,255,255,0.2); padding: 1.25rem; box-shadow: var(--shadow); }
+        .scope-card-title, .career-title { font-size: 13px; font-weight: 600; margin-bottom: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+        .scope-card ul { list-style: none; padding: 0; margin: 0; }
+        .scope-card li { font-size: 14px; color: var(--text-primary); padding: 5px 0; display: flex; align-items: flex-start; gap: 8px; }
+        .scope-card li::before { content: '▸'; color: var(--primary-gradient); margin-top: 2px; }
+        .career-card { text-align: center; transition: var(--transition); }
+        .career-card:hover { transform: translateY(-3px); }
+        .career-icon { width: 56px; height: 56px; margin: 0 auto 1rem; border-radius: 50%; background: var(--primary-gradient); display: grid; place-items: center; color: var(--text-light); font-size: 1.35rem; }
+        .career-salary { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+        .quiz h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; text-align: center; }
+        .question { padding: 1rem; border-radius: 16px; background: rgba(102,126,234,0.05); border: 1px solid rgba(102,126,234,0.12); margin-bottom: 1rem; }
+        .question p { font-weight: 600; margin-bottom: 0.75rem; }
+        .options { display: flex; flex-direction: column; gap: 0.75rem; }
+        .option { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.85rem; border-radius: 12px; cursor: pointer; transition: background var(--transition); }
+        .option:hover { background: rgba(102,126,234,0.1); }
+        .option input { accent-color: #667eea; }
+        .submit-quiz { display: block; margin: 1.75rem auto 0; padding: 0.85rem 2rem; border-radius: 999px; border: none; background: var(--primary-gradient); color: var(--text-light); font-weight: 600; cursor: pointer; box-shadow: 0 10px 25px rgba(102,126,234,0.2); }
+        .result { text-align: center; margin-top: 1rem; font-size: 1rem; font-weight: 600; }
+        .dur-bar-wrap { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+        .dur-label { font-size: 12px; color: var(--text-secondary); width: 140px; flex-shrink: 0; }
+        .dur-bar-bg { flex: 1; height: 6px; background: rgba(0,0,0,0.08); border-radius: 99px; overflow: hidden; }
+        .dur-bar { height: 100%; border-radius: 99px; }
+        @media (max-width: 860px) { .scope-grid, .career-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 680px) { .nav-tabs { flex-direction: column; } .module-row { grid-template-columns: 1fr; } .module-item:nth-child(odd) { border-right: none; } }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <div class="course-icon"><i class="ti ti-device-analytics"></i></div>
+            <h1>Data Analytics</h1>
+            <p>Learn to interpret data, build insights, and power decisions with analytics tools and storytelling.</p>
+        </div>
+    </div>
+    <div class="wrap">
+        <a href="index.html" class="back-link"><i class="ti ti-arrow-left"></i> Back to Course Hub</a>
+        <div class="nav-tabs">
+            <div class="tab active" onclick="switchTab('syllabus', this)">Syllabus</div>
+            <div class="tab" onclick="switchTab('scope', this)">Scope & Skills</div>
+            <div class="tab" onclick="switchTab('career', this)">Careers</div>
+            <div class="tab" onclick="switchTab('quiz', this)">Quiz</div>
+        </div>
+        <div id="view-syllabus" class="view active">
+            <div class="phase-block p1">
+                <div class="phase-header" onclick="toggle(this)">
+                    <span class="phase-badge">Phase 1</span>
+                    <span class="phase-title">Analytics Foundations</span>
+                    <span class="phase-sub">4–5 weeks</span>
+                    <span class="chevron"><i class="ti ti-chevron-down"></i></span>
+                </div>
+                <div class="phase-body open">
+                    <div class="module-row">
+                        <div class="module-item"><div class="mod-title">Analytics mindset</div><div class="mod-tools"><span class="mod-tag t-purple">Business value</span><span class="mod-tag t-purple">Data literacy</span></div></div>
+                        <div class="module-item"><div class="mod-title">Data preparation</div><div class="mod-tools"><span class="mod-tag t-teal">Cleaning</span><span class="mod-tag t-teal">Validation</span></div></div>
+                        <div class="module-item"><div class="mod-title">Statistics basics</div><div class="mod-tools"><span class="mod-tag t-amber">Mean</span><span class="mod-tag t-amber">Sampling</span></div></div>
+                        <div class="module-item"><div class="mod-title">Storytelling</div><div class="mod-tools"><span class="mod-tag t-coral">Narrative</span><span class="mod-tag t-coral">Visualization</span></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="phase-block p2">
+                <div class="phase-header" onclick="toggle(this)">
+                    <span class="phase-badge">Phase 2</span>
+                    <span class="phase-title">SQL & Databases</span>
+                    <span class="phase-sub">4–6 weeks</span>
+                    <span class="chevron"><i class="ti ti-chevron-down"></i></span>
+                </div>
+                <div class="phase-body">
+                    <div class="module-row">
+                        <div class="module-item"><div class="mod-title">SQL querying</div><div class="mod-tools"><span class="mod-tag t-teal">SELECT</span><span class="mod-tag t-teal">JOIN</span></div></div>
+                        <div class="module-item"><div class="mod-title">Data modeling</div><div class="mod-tools"><span class="mod-tag t-purple">ERD</span><span class="mod-tag t-purple">Normalization</span></div></div>
+                        <div class="module-item"><div class="mod-title">Cloud analytics</div><div class="mod-tools"><span class="mod-tag t-blue">BigQuery</span><span class="mod-tag t-blue">Snowflake</span></div></div>
+                        <div class="module-item"><div class="mod-title">Data warehouse</div><div class="mod-tools"><span class="mod-tag t-amber">ETL</span><span class="mod-tag t-amber">Schemas</span></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="phase-block p3">
+                <div class="phase-header" onclick="toggle(this)">
+                    <span class="phase-badge">Phase 3</span>
+                    <span class="phase-title">Python Analytics</span>
+                    <span class="phase-sub">6–7 weeks</span>
+                    <span class="chevron"><i class="ti ti-chevron-down"></i></span>
+                </div>
+                <div class="phase-body">
+                    <div class="module-row">
+                        <div class="module-item"><div class="mod-title">Python fundamentals</div><div class="mod-tools"><span class="mod-tag t-amber">Syntax</span><span class="mod-tag t-amber">Data types</span></div></div>
+                        <div class="module-item"><div class="mod-title">Pandas & NumPy</div><div class="mod-tools"><span class="mod-tag t-teal">DataFrames</span><span class="mod-tag t-teal">Arrays</span></div></div>
+                        <div class="module-item"><div class="mod-title">Data cleaning</div><div class="mod-tools"><span class="mod-tag t-coral">Missing values</span><span class="mod-tag t-coral">Merging</span></div></div>
+                        <div class="module-item"><div class="mod-title">Exploratory analysis</div><div class="mod-tools"><span class="mod-tag t-blue">Insights</span><span class="mod-tag t-blue">Patterns</span></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="phase-block p4">
+                <div class="phase-header" onclick="toggle(this)">
+                    <span class="phase-badge">Phase 4</span>
+                    <span class="phase-title">Visualization & Dashboards</span>
+                    <span class="phase-sub">3–4 weeks</span>
+                    <span class="chevron"><i class="ti ti-chevron-down"></i></span>
+                </div>
+                <div class="phase-body">
+                    <div class="module-row">
+                        <div class="module-item"><div class="mod-title">Dashboards</div><div class="mod-tools"><span class="mod-tag t-purple">Tableau</span><span class="mod-tag t-purple">Power BI</span></div></div>
+                        <div class="module-item"><div class="mod-title">Storytelling</div><div class="mod-tools"><span class="mod-tag t-teal">Narrative</span><span class="mod-tag t-teal">Impact</span></div></div>
+                        <div class="module-item"><div class="mod-title">Presentation</div><div class="mod-tools"><span class="mod-tag t-amber">Charts</span><span class="mod-tag t-amber">Layouts</span></div></div>
+                        <div class="module-item"><div class="mod-title">Reporting</div><div class="mod-tools"><span class="mod-tag t-coral">Stakeholders</span><span class="mod-tag t-coral">KPIs</span></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="phase-block p5">
+                <div class="phase-header" onclick="toggle(this)">
+                    <span class="phase-badge">Phase 5</span>
+                    <span class="phase-title">Predictive Analytics</span>
+                    <span class="phase-sub">4–5 weeks</span>
+                    <span class="chevron"><i class="ti ti-chevron-down"></i></span>
+                </div>
+                <div class="phase-body">
+                    <div class="module-row">
+                        <div class="module-item"><div class="mod-title">Regression models</div><div class="mod-tools"><span class="mod-tag t-blue">Linear</span><span class="mod-tag t-blue">Logistic</span></div></div>
+                        <div class="module-item"><div class="mod-title">A/B testing</div><div class="mod-tools"><span class="mod-tag t-teal">Experiments</span><span class="mod-tag t-teal">Metrics</span></div></div>
+                        <div class="module-item"><div class="mod-title">Forecasting</div><div class="mod-tools"><span class="mod-tag t-amber">Time series</span><span class="mod-tag t-amber">Trends</span></div></div>
+                        <div class="module-item"><div class="mod-title">Project showcase</div><div class="mod-tools"><span class="mod-tag t-coral">Portfolio</span></div></div>
+                    </div>
+                    <div class="scope-row"><span class="scope-pill">Capstone project</span><span class="scope-pill">Portfolio showcase</span><span class="scope-pill">Job readiness</span></div>
+                </div>
+            </div>
+        </div>
+        <div id="view-scope" class="view">
+            <div class="scope-grid">
+                <div class="scope-card"><div class="scope-card-title">Technical skills</div><ul><li>Advanced SQL queries</li><li>Python for analytics</li><li>Data visualization</li><li>Statistical modeling</li><li>Cloud analytics</li></ul></div>
+                <div class="scope-card"><div class="scope-card-title">Analytical skills</div><ul><li>Problem framing</li><li>Hypothesis testing</li><li>Storytelling</li><li>KPI measurement</li></ul></div>
+                <div class="scope-card"><div class="scope-card-title">Tools covered</div><ul><li>Excel & Google Sheets</li><li>PostgreSQL / BigQuery</li><li>Python / Pandas</li><li>Tableau / Power BI</li></ul></div>
+                <div class="scope-card"><div class="scope-card-title">Out of scope</div><ul><li>Embedded systems</li><li>Robotics engineering</li><li>Advanced deep learning</li><li>Enterprise DevOps</li></ul></div>
+            </div>
+        </div>
+        <div id="view-career" class="view">
+            <div class="career-grid">
+                <div class="career-card"><div class="career-icon"><i class="ti ti-chart-bar"></i></div><div class="career-title">Data Analyst</div><div class="career-salary">₹4–12 LPA · Entry</div></div>
+                <div class="career-card"><div class="career-icon"><i class="ti ti-building-store"></i></div><div class="career-title">Business Analyst</div><div class="career-salary">₹5–14 LPA · Entry–Mid</div></div>
+                <div class="career-card"><div class="career-icon"><i class="ti ti-device-analytics"></i></div><div class="career-title">BI Analyst</div><div class="career-salary">₹5–15 LPA · Entry–Mid</div></div>
+                <div class="career-card"><div class="career-icon"><i class="ti ti-users"></i></div><div class="career-title">Marketing Analyst</div><div class="career-salary">₹4–10 LPA · Entry–Mid</div></div>
+                <div class="career-card"><div class="career-icon"><i class="ti ti-report-analytics"></i></div><div class="career-title">Product Analyst</div><div class="career-salary">₹6–18 LPA · Mid</div></div>
+                <div class="career-card"><div class="career-icon"><i class="ti ti-chart-dots"></i></div><div class="career-title">Analytics Consultant</div><div class="career-salary">₹8–22 LPA · Mid-Senior</div></div>
+            </div>
+        </div>
+        <div id="view-quiz" class="view">
+            <div class="quiz">
+                <h3>Data Analytics Quiz</h3>
+                <div class="question"><p>1. Which tool is commonly used for dashboards?</p><div class="options"><label class="option"><input type="radio" name="q1" value="a"> PowerPoint</label><label class="option"><input type="radio" name="q1" value="b"> Power BI</label><label class="option"><input type="radio" name="q1" value="c"> Visual Studio</label></div></div>
+                <div class="question"><p>2. In SQL, which clause filters records?</p><div class="options"><label class="option"><input type="radio" name="q2" value="a"> ORDER BY</label><label class="option"><input type="radio" name="q2" value="b"> GROUP BY</label><label class="option"><input type="radio" name="q2" value="c"> WHERE</label></div></div>
+                <div class="question"><p>3. Which library is used for data manipulation in Python?</p><div class="options"><label class="option"><input type="radio" name="q3" value="a"> NumPy</label><label class="option"><input type="radio" name="q3" value="b"> Pandas</label><label class="option"><input type="radio" name="q3" value="c"> Flask</label></div></div>
+                <div class="question"><p>4. What does EDA stand for?</p><div class="options"><label class="option"><input type="radio" name="q4" value="a"> Enterprise Data Architecture</label><label class="option"><input type="radio" name="q4" value="b"> Exploratory Data Analysis</label><label class="option"><input type="radio" name="q4" value="c"> Efficient Data Analytics</label></div></div>
+                <div class="question"><p>5. Which metric measures the middle value of a dataset?</p><div class="options"><label class="option"><input type="radio" name="q5" value="a"> Mean</label><label class="option"><input type="radio" name="q5" value="b"> Mode</label><label class="option"><input type="radio" name="q5" value="c"> Median</label></div></div>
+                <button class="submit-quiz" onclick="submitQuiz()">Submit Quiz</button>
+                <div class="result" id="result"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggle(header) { const body = header.nextElementSibling; const chevron = header.querySelector('.chevron i'); const isOpen = body.classList.contains('open'); body.classList.toggle('open', !isOpen); chevron.style.transform = isOpen ? '' : 'rotate(180deg)'; }
+        function switchTab(id, el) { document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); document.getElementById('view-' + id).classList.add('active'); el.classList.add('active'); }
+        function submitQuiz() { const answers = { q1: 'b', q2: 'c', q3: 'b', q4: 'b', q5: 'c' }; let score = 0; for (let q in answers) { const selected = document.querySelector(`input[name="${q}"]:checked`); if (selected && selected.value === answers[q]) score++; } document.getElementById('result').textContent = `You scored ${score} out of 5!`; }
+    </script>
+</body>
+</html>

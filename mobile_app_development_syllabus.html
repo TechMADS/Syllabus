@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile App Development Syllabus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@1.107.0/iconfont/tabler-icons.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #0f0f23;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-primary: #1a1a2e;
+            --text-secondary: #666666;
+            --text-light: #ffffff;
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
+            --shadow-hover: 0 30px 60px rgba(0,0,0,0.15);
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .hero {
+            background: var(--primary-gradient);
+            color: var(--text-light);
+            padding: 60px 20px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="50" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="30" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero .course-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--text-light);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .wrap {
+            padding: 2rem 1rem;
+            max-width: 900px;
+            margin: -30px auto 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 0.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            font-size: 14px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 12px;
+            transition: var(--transition);
+            text-align: center;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .tab.active {
+            background: var(--primary-gradient);
+            color: var(--text-light);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .tab:hover:not(.active) {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--text-primary);
+        }
+
+        .view { display: none; }
+        .view.active { display: block; }
+
+        .phase-block {
+            margin-bottom: 1.5rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .phase-block:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            user-select: none;
+            background: rgba(102, 126, 234, 0.05);
+            transition: var(--transition);
+        }
+
+        .phase-header:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .phase-badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .phase-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            flex: 1;
+        }
+
+        .phase-sub {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .chevron {
+            font-size: 18px;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .phase-body {
+            display: none;
+            border-top: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .phase-body.open { display: block; }
+
+        .module-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .module-item {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+            transition: var(--transition);
+        }
+
+        .module-item:nth-child(odd) {
+            border-right: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .module-item:last-child,
+        .module-item:nth-last-child(2):nth-child(odd) {
+            border-bottom: none;
+        }
+
+        .module-item:hover {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .mod-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .mod-tools {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .mod-tag {
+            display: inline-block;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-right: 4px;
+            margin-top: 3px;
+            font-weight: 500;
+        }
+
+        /* Phase colors */
+        .p1 .phase-badge { background: #EEEDFE; color: #3C3489; }
+        .p2 .phase-badge { background: #E1F5EE; color: #085041; }
+        .p3 .phase-badge { background: #FAEEDA; color: #633806; }
+        .p4 .phase-badge { background: #FAECE7; color: #712B13; }
+        .p5 .phase-badge { background: #E6F1FB; color: #0C447C; }
+
+        /* Tag colors */
+        .t-purple { background: #EEEDFE; color: #3C3489; }
+        .t-teal   { background: #E1F5EE; color: #085041; }
+        .t-amber  { background: #FAEEDA; color: #633806; }
+        .t-coral  { background: #FAECE7; color: #712B13; }
+        .t-blue   { background: #E6F1FB; color: #0C447C; }
+
+        .scope-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 1.25rem 1.25rem;
+            background: rgba(102, 126, 234, 0.05);
+            border-top: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .scope-pill {
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            color: var(--text-secondary);
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .scope-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .scope-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            padding: 1.25rem;
+            box-shadow: var(--shadow);
+        }
+
+        .scope-card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+
+        .scope-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .scope-card li {
+            font-size: 14px;
+            color: var(--text-primary);
+            padding: 4px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .scope-card li::before {
+            content: "▸";
+            color: var(--accent-gradient);
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .career-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            padding: 1.25rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .career-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .career-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .career-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .career-salary {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .dur-bar-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 8px 0;
+        }
+
+        .dur-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            width: 160px;
+            flex-shrink: 0;
+            font-weight: 500;
+        }
+
+        .dur-bar-bg {
+            flex: 1;
+            height: 8px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .dur-bar {
+            height: 100%;
+            border-radius: 20px;
+            background: var(--primary-gradient);
+        }
+
+        .quiz {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .quiz h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .question {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .question p {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .option input {
+            margin: 0;
+            accent-color: #667eea;
+        }
+
+        .submit-quiz {
+            background: var(--primary-gradient);
+            color: var(--text-light);
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            display: block;
+            margin: 2rem auto 0;
+        }
+
+        .submit-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: var(--text-primary);
+            transform: translateX(-4px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 40px 20px 30px;
+            }
+
+            .module-row {
+                grid-template-columns: 1fr;
+            }
+
+            .module-item:nth-child(odd) {
+                border-right: none;
+            }
+
+            .scope-grid,
+            .career-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .dur-label {
+                width: 120px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .phase-header {
+                padding: 0.75rem 1rem;
+                gap: 12px;
+            }
+
+            .module-item {
+                padding: 0.75rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <div class="course-icon">
+                <i class="ti ti-device-mobile" aria-hidden="true"></i>
+            </div>
+            <h1>Mobile App Development</h1>
+            <p>Develop native and cross-platform apps for iOS and Android platforms</p>
+        </div>
+    </div>
+
+    <div class="wrap">
+        <a href="index.html" class="back-link">
+            <i class="ti ti-arrow-left"></i>
+            Back to Course Hub
+        </a>
+
+        <div class="nav-tabs">
+            <div class="tab active" onclick="switchTab('syllabus', this)">Syllabus</div>
+            <div class="tab" onclick="switchTab('scope', this)">Scope & Skills</div>
+            <div class="tab" onclick="switchTab('career', this)">Careers</div>
+            <div class="tab" onclick="switchTab('quiz', this)">Quizzes</div>
+        </div>
+        .t-amber  { background: #FAEEDA; color: #633806; }
+        .t-coral  { background: #FAECE7; color: #712B13; }
+        .t-blue   { background: #E6F1FB; color: #0C447C; }
+
+        .scope-row { display: flex; gap: 10px; flex-wrap: wrap; padding: 1rem 1.1rem; background: var(--color-background-primary); border-top: 0.5px solid var(--color-border-tertiary); }
+        .scope-pill { font-size: 11px; padding: 4px 10px; border-radius: 99px; border: 0.5px solid var(--color-border-secondary); color: var(--color-text-secondary); }
+
+        .nav-tabs { display: flex; gap: 0; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 1.25rem; }
+        .tab { padding: 0.5rem 1rem; font-size: 13px; color: var(--color-text-secondary); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+        .tab.active { color: var(--color-text-primary); border-bottom-color: var(--color-text-primary); font-weight: 500; }
+
+        .view { display: none; }
+        .view.active { display: block; }
+
+        .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .scope-card { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 0.85rem 1rem; }
+        .scope-card-title { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+        .scope-card ul { list-style: none; padding: 0; }
+        .scope-card li { font-size: 13px; color: var(--color-text-primary); padding: 3px 0; display: flex; align-items: flex-start; gap: 6px; }
+        .scope-card li::before { content: "·"; color: var(--color-text-tertiary); flex-shrink: 0; }
+
+        .career-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        .career-card { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 0.85rem 1rem; }
+        .career-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+        .career-salary { font-size: 12px; color: var(--color-text-secondary); }
+
+        .dur-bar-wrap { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+        .dur-label { font-size: 12px; color: var(--color-text-secondary); width: 140px; flex-shrink: 0; }
+        .dur-bar-bg { flex: 1; height: 6px; background: var(--color-border-tertiary); border-radius: 99px; overflow: hidden; }
+        .dur-bar { height: 100%; border-radius: 99px; }
+
+        .quiz { margin: 1rem 0; }
+        .question { margin-bottom: 1rem; }
+        .question p { font-weight: 500; margin-bottom: 0.5rem; }
+        .options { display: flex; flex-direction: column; gap: 0.5rem; }
+        .option { display: flex; align-items: center; gap: 0.5rem; }
+        .option input { margin: 0; }
+        .submit-quiz { background: #007bff; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; }
+        .result { margin-top: 1rem; font-weight: 500; }
+
+        @media (max-width: 480px) {
+            .module-row { grid-template-columns: 1fr; }
+            .module-item:nth-child(odd) { border-right: none; }
+            .scope-grid, .career-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h2 class="sr-only">Mobile App Development Course Structure and Syllabus</h2>
+
+        <div class="nav-tabs">
+            <div class="tab active" onclick="switchTab('syllabus', this)">Syllabus</div>
+            <div class="tab" onclick="switchTab('scope', this)">Scope & Skills</div>
+            <div class="tab" onclick="switchTab('career', this)">Careers</div>
+            <div class="tab" onclick="switchTab('quiz', this)">Quizzes</div>
+        </div>
+
+        <!-- SYLLABUS VIEW -->
+        <div id="view-syllabus" class="view active">
+            <!-- Phase 1 -->
+            <div class="phase-block p1">
+                <div class="phase-header" onclick="toggle(this)">
+                    <span class="phase-badge">Phase 1</span>
+                    <span class="phase-title">Mobile Basics & UI</span>
+                    <span class="phase-sub">3–4 weeks</span>
+                    <span class="chevron"><i class="ti ti-chevron-down"></i></span>
+                </div>
+                <div class="phase-body open">
+                    <div class="module-row">
+                        <div class="module-item">
+                            <div class="mod-title">Mobile Platforms</div>
+                            <div class="mod-tools">
+                                <span class="mod-tag t-purple">iOS</span>
+                                <span class="mod-tag t-purple">Android</span>
+                            </div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">UI Components</div>
+                            <div class="mod-tools">
+                                <span class="mod-tag t-teal">Buttons</span>
+                                <span class="mod-tag t-teal">Lists</span>
+                            </div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">Navigation</div>
+                            <div class="mod-tools">
+                                <span class="mod-tag t-purple">Tabs</span>
+                                <span class="mod-tag t-purple">Drawers</span>
+                            </div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">Responsive Design</div>
+                            <div class="mod-tools">
+                                <span class="mod-tag t-amber">Screen sizes</span>
+                                <span class="mod-tag t-amber">Orientation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="phase-block p2">
+                <div class="phase-header" onclick="toggle(this)">
+                    <span class="phase-badge">Phase 2</span>
+                    <span class="phase-title">React Native / Flutter</span>
+                    <span class="phase-sub">4–5 weeks</span>
+                    <span class="chevron"><i class="ti ti-chevron-down"></i></span>
+                </div>
+                <div class="phase-body">
+                    <div class="module-row">
+                        <div class="module-item">
+                            <div class="mod-title">Cross-Platform Basics</div>
+                            <div class="mod-tools"><span class="mod-tag t-teal">Components</span><span class="mod-tag t-teal">State</span></div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">APIs & Data</div>
+                            <div class="mod-tools"><span class="mod-tag t-teal">Fetch</span><span class="mod-tag t-teal">AsyncStorage</span></div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">Native Features</div>
+                            <div class="mod-tools"><span class="mod-tag t-purple">Camera</span><span class="mod-tag t-purple">GPS</span></div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">Styling</div>
+                            <div class="mod-tools"><span class="mod-tag t-amber">Flexbox</span><span class="mod-tag t-amber">Themes</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="phase-block p3">
+                <div class="phase-header" onclick="toggle(this)">
+                    <span class="phase-badge">Phase 3</span>
+                    <span class="phase-title">Backend Integration</span>
+                    <span class="phase-sub">3–4 weeks</span>
+                    <span class="chevron"><i class="ti ti-chevron-down"></i></span>
+                </div>
+                <div class="phase-body">
+                    <div class="module-row">
+                        <div class="module-item">
+                            <div class="mod-title">REST APIs</div>
+                            <div class="mod-tools"><span class="mod-tag t-amber">HTTP</span><span class="mod-tag t-amber">JSON</span></div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">Authentication</div>
+                            <div class="mod-tools"><span class="mod-tag t-amber">JWT</span><span class="mod-tag t-amber">OAuth</span></div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">Databases</div>
+                            <div class="mod-tools"><span class="mod-tag t-coral">Firebase</span><span class="mod-tag t-coral">SQLite</span></div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">Real-time Features</div>
+                            <div class="mod-tools"><span class="mod-tag t-coral">WebSockets</span><span class="mod-tag t-coral">Push notifications</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 4 -->
+            <div class="phase-block p4">
+                <div class="phase-header" onclick="toggle(this)">
+                    <span class="phase-badge">Phase 4</span>
+                    <span class="phase-title">Testing & Deployment</span>
+                    <span class="phase-sub">2–3 weeks</span>
+                    <span class="chevron"><i class="ti ti-chevron-down"></i></span>
+                </div>
+                <div class="phase-body">
+                    <div class="module-row">
+                        <div class="module-item">
+                            <div class="mod-title">Unit Testing</div>
+                            <div class="mod-tools"><span class="mod-tag t-coral">Jest</span><span class="mod-tag t-coral">Detox</span></div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">App Store Deployment</div>
+                            <div class="mod-tools"><span class="mod-tag t-blue">Google Play</span><span class="mod-tag t-blue">App Store</span></div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">Performance</div>
+                            <div class="mod-tools"><span class="mod-tag t-purple">Optimization</span><span class="mod-tag t-purple">Profiling</span></div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">Security</div>
+                            <div class="mod-tools"><span class="mod-tag t-blue">Encryption</span><span class="mod-tag t-blue">Best practices</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 5 -->
+            <div class="phase-block p5">
+                <div class="phase-header" onclick="toggle(this)">
+                    <span class="phase-badge">Phase 5</span>
+                    <span class="phase-title">Projects & Monetization</span>
+                    <span class="phase-sub">3–4 weeks</span>
+                    <span class="chevron"><i class="ti ti-chevron-down"></i></span>
+                </div>
+                <div class="phase-body">
+                    <div class="module-row">
+                        <div class="module-item">
+                            <div class="mod-title">Capstone App</div>
+                            <div class="mod-tools"><span class="mod-tag t-blue">Full development</span></div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">Monetization</div>
+                            <div class="mod-tools"><span class="mod-tag t-teal">Ads</span><span class="mod-tag t-teal">In-app purchases</span></div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">Analytics</div>
+                            <div class="mod-tools"><span class="mod-tag t-amber">Firebase Analytics</span></div>
+                        </div>
+                        <div class="module-item">
+                            <div class="mod-title">Portfolio</div>
+                            <div class="mod-tools"><span class="mod-tag t-purple">Showcase</span></div>
+                        </div>
+                    </div>
+                    <div class="scope-row">
+                        <span class="scope-pill">Publish app</span>
+                        <span class="scope-pill">User feedback</span>
+                        <span class="scope-pill">Market research</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Duration breakdown -->
+            <div style="margin-top:1.25rem; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.1rem;">
+                <div style="font-size:12px; font-weight:500; color: var(--color-text-secondary); margin-bottom:10px;">Estimated duration breakdown</div>
+                <div class="dur-bar-wrap"><div class="dur-label">Basics & UI</div><div class="dur-bar-bg"><div class="dur-bar" style="width:20%;background:#AFA9EC"></div></div><div style="font-size:11px;color:var(--color-text-tertiary)">3–4 wks</div></div>
+                <div class="dur-bar-wrap"><div class="dur-label">Frameworks</div><div class="dur-bar-bg"><div class="dur-bar" style="width:25%;background:#5DCAA5"></div></div><div style="font-size:11px;color:var(--color-text-tertiary)">4–5 wks</div></div>
+                <div class="dur-bar-wrap"><div class="dur-label">Backend</div><div class="dur-bar-bg"><div class="dur-bar" style="width:20%;background:#EF9F27"></div></div><div style="font-size:11px;color:var(--color-text-tertiary)">3–4 wks</div></div>
+                <div class="dur-bar-wrap"><div class="dur-label">Testing</div><div class="dur-bar-bg"><div class="dur-bar" style="width:15%;background:#F0997B"></div></div><div style="font-size:11px;color:var(--color-text-tertiary)">2–3 wks</div></div>
+                <div class="dur-bar-wrap"><div class="dur-label">Projects</div><div class="dur-bar-bg"><div class="dur-bar" style="width:20%;background:#85B7EB"></div></div><div style="font-size:11px;color:var(--color-text-tertiary)">3–4 wks</div></div>
+            </div>
+        </div>
+
+        <!-- SCOPE & SKILLS VIEW -->
+        <div id="view-scope" class="view">
+            <div class="scope-grid">
+                <div class="scope-card">
+                    <div class="scope-card-title">Technical skills</div>
+                    <ul>
+                        <li>React Native / Flutter</li>
+                        <li>Mobile UI/UX</li>
+                        <li>API integration</li>
+                        <li>Database management</li>
+                        <li>App deployment</li>
+                        <li>Performance optimization</li>
+                    </ul>
+                </div>
+                <div class="scope-card">
+                    <div class="scope-card-title">Tools & platforms</div>
+                    <ul>
+                        <li>Expo / Android Studio</li>
+                        <li>Xcode</li>
+                        <li>Firebase</li>
+                        <li>App Store Connect</li>
+                        <li>Google Play Console</li>
+                        <li>VS Code</li>
+                    </ul>
+                </div>
+                <div class="scope-card">
+                    <div class="scope-card-title">Business skills</div>
+                    <ul>
+                        <li>App monetization</li>
+                        <li>User acquisition</li>
+                        <li>Market analysis</li>
+                        <li>ASO (App Store Optimization)</li>
+                    </ul>
+                </div>
+                <div class="scope-card">
+                    <div class="scope-card-title">Out of scope</div>
+                    <ul>
+                        <li>Native iOS (Swift)</li>
+                        <li>Native Android (Kotlin)</li>
+                        <li>Game development</li>
+                        <li>Web development</li>
+                        <li>Desktop apps</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- CAREER VIEW -->
+        <div id="view-career" class="view">
+            <div class="career-grid">
+                <div class="career-card">
+                    <div style="font-size:20px;margin-bottom:6px"><i class="ti ti-device-mobile" aria-hidden="true"></i></div>
+                    <div class="career-title">Mobile Developer</div>
+                    <div class="career-salary">₹5–15 LPA · Entry-Mid</div>
+                </div>
+                <div class="career-card">
+                    <div style="font-size:20px;margin-bottom:6px"><i class="ti ti-brand-react" aria-hidden="true"></i></div>
+                    <div class="career-title">React Native Developer</div>
+                    <div class="career-salary">₹6–18 LPA · Mid</div>
+                </div>
+                <div class="career-card">
+                    <div style="font-size:20px;margin-bottom:6px"><i class="ti ti-apps" aria-hidden="true"></i></div>
+                    <div class="career-title">Flutter Developer</div>
+                    <div class="career-salary">₹6–18 LPA · Mid</div>
+                </div>
+                <div class="career-card">
+                    <div style="font-size:20px;margin-bottom:6px"><i class="ti ti-building-store" aria-hidden="true"></i></div>
+                    <div class="career-title">App Entrepreneur</div>
+                    <div class="career-salary">Variable · Startup</div>
+                </div>
+                <div class="career-card">
+                    <div style="font-size:20px;margin-bottom:6px"><i class="ti ti-briefcase" aria-hidden="true"></i></div>
+                    <div class="career-title">Freelance Developer</div>
+                    <div class="career-salary">₹6–25 LPA · Variable</div>
+                </div>
+                <div class="career-card">
+                    <div style="font-size:20px;margin-bottom:6px"><i class="ti ti-settings" aria-hidden="true"></i></div>
+                    <div class="career-title">Mobile App Architect</div>
+                    <div class="career-salary">₹12–30 LPA · Senior</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ VIEW -->
+        <div id="view-quiz" class="view">
+            <div class="quiz">
+                <h3>Mobile App Development Quiz</h3>
+                <div class="question">
+                    <p>1. What is React Native used for?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q1" value="a"> Building web apps</label>
+                        <label class="option"><input type="radio" name="q1" value="b"> Building cross-platform mobile apps</label>
+                        <label class="option"><input type="radio" name="q1" value="c"> Building desktop apps</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>2. What does API stand for in mobile development?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q2" value="a"> Application Programming Interface</label>
+                        <label class="option"><input type="radio" name="q2" value="b"> Advanced Programming Interface</label>
+                        <label class="option"><input type="radio" name="q2" value="c"> Automated Program Integration</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>3. Which platform is used to deploy Android apps?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q3" value="a"> App Store</label>
+                        <label class="option"><input type="radio" name="q3" value="b"> Google Play</label>
+                        <label class="option"><input type="radio" name="q3" value="c"> Microsoft Store</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>4. What is the purpose of push notifications?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q4" value="a"> To update the app automatically</label>
+                        <label class="option"><input type="radio" name="q4" value="b"> To engage users with timely information</label>
+                        <label class="option"><input type="radio" name="q4" value="c"> To track user location</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>5. What is Firebase used for?</p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q5" value="a"> UI design</label>
+                        <label class="option"><input type="radio" name="q5" value="b"> Backend services</label>
+                        <label class="option"><input type="radio" name="q5" value="c"> Testing</label>
+                    </div>
+                </div>
+                <button class="submit-quiz" onclick="submitQuiz()">Submit Quiz</button>
+                <div class="result" id="result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggle(header) {
+            const body = header.nextElementSibling;
+            const chevron = header.querySelector('.chevron i');
+            const isOpen = body.classList.contains('open');
+            body.classList.toggle('open', !isOpen);
+            chevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+        }
+        function switchTab(id, el) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('view-' + id).classList.add('active');
+            el.classList.add('active');
+        }
+        function submitQuiz() {
+            const answers = {
+                q1: 'b',
+                q2: 'a',
+                q3: 'b',
+                q4: 'b',
+                q5: 'b'
+            };
+            let score = 0;
+            for (let q in answers) {
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected && selected.value === answers[q]) {
+                    score++;
+                }
+            }
+            document.getElementById('result').textContent = `You scored ${score} out of 5!`;
+        }
+    </script>
+</body>
+</html></content>
+<parameter name="filePath">d:\Syllabus\mobile_app_development_syllabus.html

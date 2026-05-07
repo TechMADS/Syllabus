@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy Syllabus Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@1.107.0/iconfont/tabler-icons.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #0f0f23;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-primary: #1a1a2e;
+            --text-secondary: #666666;
+            --text-light: #ffffff;
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
+            --shadow-hover: 0 30px 60px rgba(0,0,0,0.15);
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: var(--primary-gradient);
+            color: var(--text-light);
+            padding: 80px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="50" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="30" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: -40px auto 0;
+            padding: 0 20px 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--secondary-gradient);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .course-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .course-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--text-light);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .course-card h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .course-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .course-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary-gradient);
+            color: var(--text-light);
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .course-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .course-link i {
+            font-size: 1rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 20px 40px;
+            }
+
+            .hero-stats {
+                gap: 1rem;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .course-card {
+                padding: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Our Academy</h1>
+            <p>Embark on a transformative learning journey with our comprehensive, interactive syllabi. From beginner to expert, master the skills that shape the future.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">12</span>
+                    <span class="stat-label">Courses</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">60+</span>
+                    <span class="stat-label">Modules</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Interactive</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Explore Our Courses</h2>
+        <div class="course-grid">
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="ti ti-chart-bar" aria-hidden="true"></i>
+                </div>
+                <h2>Data Analytics</h2>
+                <p>Master data analysis from basics to advanced predictive analytics with real-world projects.</p>
+                <a href="data_analytics_course_overview.html" class="course-link">
+                    <span>View Syllabus</span>
+                    <i class="ti ti-arrow-right"></i>
+                </a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="ti ti-code" aria-hidden="true"></i>
+                </div>
+                <h2>Web Development</h2>
+                <p>Build full-stack web applications from scratch with modern frameworks and best practices.</p>
+                <a href="web_development_syllabus.html" class="course-link">
+                    <span>View Syllabus</span>
+                    <i class="ti ti-arrow-right"></i>
+                </a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="ti ti-brain" aria-hidden="true"></i>
+                </div>
+                <h2>Data Science</h2>
+                <p>Dive deep into machine learning and AI with hands-on projects and real datasets.</p>
+                <a href="data_science_syllabus.html" class="course-link">
+                    <span>View Syllabus</span>
+                    <i class="ti ti-arrow-right"></i>
+                </a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="ti ti-palette" aria-hidden="true"></i>
+                </div>
+                <h2>UI/UX Design</h2>
+                <p>Create stunning user interfaces and experiences with design thinking and modern tools.</p>
+                <a href="ui_ux_design_syllabus.html" class="course-link">
+                    <span>View Syllabus</span>
+                    <i class="ti ti-arrow-right"></i>
+                </a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="ti ti-device-mobile" aria-hidden="true"></i>
+                </div>
+                <h2>Mobile App Development</h2>
+                <p>Develop native and cross-platform apps for iOS and Android with cutting-edge technologies.</p>
+                <a href="mobile_app_development_syllabus.html" class="course-link">
+                    <span>View Syllabus</span>
+                    <i class="ti ti-arrow-right"></i>
+                </a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="ti ti-shield-check" aria-hidden="true"></i>
+                </div>
+                <h2>Cybersecurity</h2>
+                <p>Learn to protect systems and data from threats with ethical hacking and security best practices.</p>
+                <a href="cybersecurity_syllabus.html" class="course-link">
+                    <span>View Syllabus</span>
+                    <i class="ti ti-arrow-right"></i>
+                </a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="ti ti-cloud" aria-hidden="true"></i>
+                </div>
+                <h2>Cloud Computing</h2>
+                <p>Master cloud platforms and services with hands-on deployment and scaling strategies.</p>
+                <a href="cloud_computing_syllabus.html" class="course-link">
+                    <span>View Syllabus</span>
+                    <i class="ti ti-arrow-right"></i>
+                </a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="ti ti-settings" aria-hidden="true"></i>
+                </div>
+                <h2>DevOps</h2>
+                <p>Streamline development and operations with CI/CD pipelines and infrastructure automation.</p>
+                <a href="devops_syllabus.html" class="course-link">
+                    <span>View Syllabus</span>
+                    <i class="ti ti-arrow-right"></i>
+                </a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="ti ti-gamepad" aria-hidden="true"></i>
+                </div>
+                <h2>Game Development</h2>
+                <p>Launch your game creation journey with engines, graphics, and storytelling.</p>
+                <a href="game_development_syllabus.html" class="course-link">
+                    <span>View Syllabus</span>
+                    <i class="ti ti-arrow-right"></i>
+                </a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="ti ti-robot" aria-hidden="true"></i>
+                </div>
+                <h2>Robotics & Automation</h2>
+                <p>Build intelligent robotics systems and automation workflows.</p>
+                <a href="robotics_automation_syllabus.html" class="course-link">
+                    <span>View Syllabus</span>
+                    <i class="ti ti-arrow-right"></i>
+                </a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="ti ti-microchip" aria-hidden="true"></i>
+                </div>
+                <h2>Embedded Systems</h2>
+                <p>Develop firmware and hardware for connected devices.</p>
+                <a href="embedded_systems_syllabus.html" class="course-link">
+                    <span>View Syllabus</span>
+                    <i class="ti ti-arrow-right"></i>
+                </a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">
+                    <i class="ti ti-wifi" aria-hidden="true"></i>
+                </div>
+                <h2>IoT</h2>
+                <p>Connect devices, cloud, and analytics for smart solutions.</p>
+                <a href="iot_syllabus.html" class="course-link">
+                    <span>View Syllabus</span>
+                    <i class="ti ti-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Academy. Empowering learners worldwide.</p>
+    </div>
+
+    <script>
+        // Add staggered animation delays to course cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.course-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Smooth scroll for any anchor links (if added later)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html></content>
+<parameter name="filePath">d:\Syllabus\index.html
